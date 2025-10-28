@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 40px; height: 40px;">
+                    <!-- Central Staff -->
+                    <line x1="50" y1="10" x2="50" y2="90" stroke="#2ecc71" stroke-width="3" fill="none"/>
+                    
+                    <!-- Top Wings -->
+                    <path d="M 45 10 L 42 20 L 45 30 L 48 20 Z" fill="#2ecc71" opacity="0.9"/>
+                    <path d="M 55 10 L 58 20 L 55 30 L 52 20 Z" fill="#2ecc71" opacity="0.9"/>
+                    <path d="M 42 15 L 35 8 L 40 25 L 48 15 Z" fill="#2ecc71" opacity="0.7"/>
+                    <path d="M 58 15 L 65 8 L 60 25 L 52 15 Z" fill="#2ecc71" opacity="0.7"/>
+                    
+                    <!-- Left Snake -->
+                    <path d="M 50 30 Q 35 40 35 60 Q 35 80 50 85 Q 60 80 60 60 Q 60 40 50 30" 
+                          stroke="#2ecc71" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <circle cx="50" cy="30" r="2" fill="#2ecc71"/>
+                    <circle cx="35" cy="60" r="2" fill="#2ecc71"/>
+                    <circle cx="60" cy="60" r="2" fill="#2ecc71"/>
+                    
+                    <!-- Right Snake -->
+                    <path d="M 50 30 Q 65 40 65 60 Q 65 80 50 85 Q 40 80 40 60 Q 40 40 50 30" 
+                          stroke="#2ecc71" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <circle cx="40" cy="60" r="2" fill="#2ecc71"/>
+                    <circle cx="65" cy="60" r="2" fill="#2ecc71"/>
+                    
+                    <!-- Snake Heads -->
+                    <circle cx="35" cy="60" r="3" fill="#27ae60"/>
+                    <circle cx="65" cy="60" r="3" fill="#27ae60"/>
+                    
+                    <!-- Snake Eyes -->
+                    <circle cx="33.5" cy="59" r="0.8" fill="#ffffff"/>
+                    <circle cx="66.5" cy="59" r="0.8" fill="#ffffff"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-brand">MediCare</span>
+                <span class="logo-label">PATIENT PORTAL</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Dashboard</h3>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active">
+                        <span class="nav-icon"></span>
+                        <span class="nav-text">Overview</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon"></span>
+                        <span class="nav-text">Medications</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon"></span>
+                        <span class="nav-text">Schedule</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content-new">
+            <div class="page-header">
+                <h1 class="page-title">Overview</h1>
+            </div>
+
+            <!-- Discover Section -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">Medications</h2>
+                    <span class="employee-count-badge" id="medication-count">3 Medications</span>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active">All Medications</button>
+                    <button class="tab">Today's Schedule</button>
+                    <button class="tab">Missed Doses</button>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="cards-grid" id="medications-list">
+                    <div class="loading">Loading medications...</div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">AI Assistant</h2>
+                    <span class="employee-count-badge-light">Always Ready</span>
+                </div>
+
+                <div class="chat-card-new">
+                    <div id="chat-messages-new" class="chat-messages-new"></div>
+                    <div class="chat-input-container-new">
+                        <input 
+                            type="text" 
+                            id="chat-input-new" 
+                            class="chat-input-new"
+                            placeholder="Ask about your medications..."
+                            autocomplete="off"
+                        >
+                        <button id="send-btn-new" class="btn-primary-new">Send</button>
+                    </div>
+                    <div class="chat-actions">
+                        <button id="voice-btn-new" class="btn-secondary-new">
+                         Voice Chat
+                        </button>
+                        <button id="generate-report-btn-new" class="btn-secondary-new">
+                             Generate Report
+                        </button>
+                    </div>
+                    <div id="report-status-new" class="report-status-new"></div>
+                </div>
+            </section>
+
+            <!-- Next Medication -->
+            <section class="dashboard-section" id="reminder-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Upcoming Medication</h2>
+                </div>
+                <div class="reminder-card-new" id="next-medication-info-new">
+                    <p>No upcoming medications</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app-new.js"></script>
+</body>
+</html>

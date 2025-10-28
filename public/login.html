@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login - Medication Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            filter: drop-shadow(0 4px 8px rgba(33, 150, 243, 0.3));
+        }
+        
+        .caduceus-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo h1 {
+            color: black;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            color: #333;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: black;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+        }
+
+        .password-group {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 1.2rem;
+            padding: 5px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password a:hover {
+            color: black;
+            text-decoration: underline;
+        }
+
+        .demo-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .demo-info p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .demo-credentials {
+            background: white;
+            border: 2px solid #000;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .demo-credentials strong {
+            color: black;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            border: 2px solid #fcc;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg class="caduceus-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Central Staff -->
+                    <line x1="100" y1="20" x2="100" y2="180" stroke="#2196F3" stroke-width="6" fill="none"/>
+                    
+                    <!-- Top Wings -->
+                    <path d="M 90 20 L 85 30 L 90 40 L 95 30 Z" fill="#2196F3" opacity="0.9"/>
+                    <path d="M 110 20 L 115 30 L 110 40 L 105 30 Z" fill="#2196F3" opacity="0.9"/>
+                    <path d="M 85 25 L 70 15 L 80 30 L 90 25 Z" fill="#2196F3" opacity="0.7"/>
+                    <path d="M 115 25 L 130 15 L 120 30 L 110 25 Z" fill="#2196F3" opacity="0.7"/>
+                    
+                    <!-- Left Snake -->
+                    <path d="M 100 50 Q 70 60 70 90 Q 70 120 100 130 Q 120 120 120 90 Q 120 60 100 50" 
+                          stroke="#2196F3" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <circle cx="100" cy="50" r="4" fill="#2196F3"/>
+                    <circle cx="70" cy="90" r="4" fill="#2196F3"/>
+                    <circle cx="120" cy="90" r="4" fill="#2196F3"/>
+                    
+                    <!-- Right Snake -->
+                    <path d="M 100 50 Q 130 60 130 90 Q 130 120 100 130 Q 80 120 80 90 Q 80 60 100 50" 
+                          stroke="#2196F3" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <circle cx="80" cy="90" r="4" fill="#2196F3"/>
+                    <circle cx="130" cy="90" r="4" fill="#2196F3"/>
+                    
+                    <!-- Snake Heads -->
+                    <circle cx="70" cy="90" r="6" fill="#1565C0"/>
+                    <circle cx="130" cy="90" r="6" fill="#1565C0"/>
+                    
+                    <!-- Snake Eyes -->
+                    <circle cx="68" cy="88" r="1.5" fill="#E3F2FD"/>
+                    <circle cx="132" cy="88" r="1.5" fill="#E3F2FD"/>
+                    
+                    <!-- Add glow effect -->
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
+            <h1>Patient Portal</h1>
+            <p>Medication Assistant</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="form-group">
+                <label for="username">Patient ID</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Enter your patient ID"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-group">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                    <button type="button" class="password-toggle" id="togglePassword">👁️</button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                Sign In
+            </button>
+
+            <div class="forgot-password">
+                <a href="#" onclick="showForgotPassword(); return false;">Forgot your password?</a>
+            </div>
+        </form>
+
+        <div class="demo-info">
+            <p><strong>Demo Mode</strong></p>
+            <p>Use these credentials to log in:</p>
+            <div class="demo-credentials">
+                <strong>Patient ID:</strong> demo@patient.com<br>
+                <strong>Password:</strong> demo123
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Toggle emoji
+            this.textContent = type === 'password' ? '👁️' : '🔒';
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Hide any previous errors
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+            
+            // Disable button
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+            
+            // Simulate login check (in production, this would call your API)
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Demo credentials check
+            if (username === 'demo@patient.com' && password === 'demo123') {
+                // Success - redirect to main page
+                window.location.href = 'index.html';
+            } else {
+                // Show error
+                errorMessage.textContent = 'Invalid credentials. Please use the demo credentials shown below.';
+                errorMessage.style.display = 'block';
+                
+                // Re-enable button
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+                
+                // Clear password
+                document.getElementById('password').value = '';
+            }
+        });
+
+        function showForgotPassword() {
+            alert('For demo purposes, please use:\nPatient ID: demo@patient.com\nPassword: demo123');
+        }
+    </script>
+</body>
+</html>
+
